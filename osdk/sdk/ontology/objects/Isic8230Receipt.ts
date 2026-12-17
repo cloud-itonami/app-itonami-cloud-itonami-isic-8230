@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConventionEvent } from './ConventionEvent.js';
+import type { Isic8230SchemeEntry } from './Isic8230SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LogisticsSchedule {
+export namespace Isic8230Receipt {
   export type PropertyKeys =
-    | 'completionStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'resourceCount'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'schedulePhase'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentEvent: $SingleLinkAccessor<ConventionEvent>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8230SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completionStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace LogisticsSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace LogisticsSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'ResourceCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resourceCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchedulePhase'
+     *   display name: 'RootCid'
      */
-    readonly schedulePhase: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace LogisticsSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LogisticsSchedule, LogisticsSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8230Receipt, Isic8230Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LogisticsSchedule.Props = keyof LogisticsSchedule.Props,
-  > = $Osdk.Instance<LogisticsSchedule, OPTIONS, K>;
+    K extends keyof Isic8230Receipt.Props = keyof Isic8230Receipt.Props,
+  > = $Osdk.Instance<Isic8230Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LogisticsSchedule.Props = keyof LogisticsSchedule.Props,
+    K extends keyof Isic8230Receipt.Props = keyof Isic8230Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LogisticsSchedule extends $ObjectTypeDefinition {
+export interface Isic8230Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LogisticsSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8230Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LogisticsSchedule.ObjectSet;
-    props: LogisticsSchedule.Props;
-    linksType: LogisticsSchedule.Links;
-    strictProps: LogisticsSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LogisticsSchedule';
-    description: 'A scheduling record for event logistics including setup, teardown, and vendor delivery windows.';
-    displayName: 'Logistics Schedule';
+    objectSet: Isic8230Receipt.ObjectSet;
+    props: Isic8230Receipt.Props;
+    linksType: Isic8230Receipt.Links;
+    strictProps: Isic8230Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8230Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8230.';
+    displayName: 'ISIC-8230 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface LogisticsSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentEvent: $ObjectMetadata.Link<ConventionEvent, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8230SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      completionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface LogisticsSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface LogisticsSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResourceCount'
+       *   display name: 'OntologyVerificationState'
        */
-      resourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'ReceiptId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchedulePhase'
+       *   display name: 'RootCid'
        */
-      schedulePhase: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface LogisticsSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LogisticsSchedule';
+    rid: 'ri.Isic8230Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LogisticsSchedule = {
+export const Isic8230Receipt = {
   type: 'object',
-  apiName: 'LogisticsSchedule',
+  apiName: 'Isic8230Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LogisticsSchedule',
+    rid: 'ri.Isic8230Receipt',
   },
-} satisfies LogisticsSchedule & { internalDoNotUseMetadata: { rid: string } } as LogisticsSchedule;
+} satisfies Isic8230Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8230Receipt;

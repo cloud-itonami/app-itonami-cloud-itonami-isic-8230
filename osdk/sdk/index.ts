@@ -1,22 +1,16 @@
-export {
-  confirmVenueBooking,
-  flagCrowdSafetyConcern,
-  onboardEventVendor,
-  registerConventionEvent,
-  updateLogisticsPhase,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ConventionEvent,
-  CrowdSafetyFlag,
-  EventVendor,
-  ExhibitorRecord,
-  LogisticsSchedule,
-  VenueBooking,
+  RepositoryAnchor,
+  Isic8230ConceptNode,
+  Isic8230CrosswalkEdge,
+  Isic8230Receipt,
+  Isic8230SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
