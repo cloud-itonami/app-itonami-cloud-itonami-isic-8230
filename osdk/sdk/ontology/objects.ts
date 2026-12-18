@@ -1,6 +1,6 @@
-export { ConventionEvent } from './objects/ConventionEvent.js';
-export { CrowdSafetyFlag } from './objects/CrowdSafetyFlag.js';
-export { EventVendor } from './objects/EventVendor.js';
-export { ExhibitorRecord } from './objects/ExhibitorRecord.js';
-export { LogisticsSchedule } from './objects/LogisticsSchedule.js';
-export { VenueBooking } from './objects/VenueBooking.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8230ConceptNode } from './objects/Isic8230ConceptNode.js';
+export { Isic8230CrosswalkEdge } from './objects/Isic8230CrosswalkEdge.js';
+export { Isic8230Receipt } from './objects/Isic8230Receipt.js';
+export { Isic8230SchemeEntry } from './objects/Isic8230SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
